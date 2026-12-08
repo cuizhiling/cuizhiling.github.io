@@ -17,6 +17,13 @@
 	/*置顶*/
 	#goTopBtn{position: fixed; text-align: center; line-height: 30px; width: 30px; bottom: 35px; cursor: pointer; right: 20px;_position: absolute; _right: auto}
 	
+	
+    #institution-logos img { display: block; }
+    @media (max-width: 767px) {
+        #institution-logos > div { height: auto !important; min-height: 76px; }
+        #institution-logos img { max-width: 88% !important; }
+    }
+
 	</style>
 
 
@@ -31,20 +38,9 @@
   gtag('config', 'UA-37357519-2');
 </script>
 
-	<script type="text/javascript">
-    window.onscroll = function(){
-        var t = document.documentElement.scrollTop || document.body.scrollTop;
-        var div_up = document.getElementById("uptop");
-        t > 300 ? div_up.style.display="block" : div_up.style.display="none";
-    }
-
-    function scroTop(){
-        document.body.scrollTop = document.documentElement.scrollTop = 0;
-    }
-	</script>
 
 	<script type="text/javascript">
-	<!-- 返回到顶部 -->
+	// Back to top
 	function goTopEx() {
 		var obj = document.getElementById("goTopBtn");
 		function getScrollTop() {
@@ -57,9 +53,9 @@
 			document.body.scrollTop = value;
 			}
 		}
-		window.onscroll = function() {
-			getScrollTop() > 0 ? obj.style.display = "": obj.style.display = "none";
-		}
+		window.addEventListener("scroll", function() {
+			obj.style.display = getScrollTop() > 300 ? "" : "none";
+		}, { passive: true });
 		obj.onclick = function() {
 			/*
 			var goTop = setInterval(scrollMove, 1);
@@ -87,7 +83,7 @@ var _hmt = _hmt || [];
 
 <body>
 
-	<div style="" id="goTopBtn"><img border="0" src="./czl_homepage/top.png"></div>
+	<div style="display:none;" id="goTopBtn"><img border="0" src="./czl_homepage/top.png"></div>
 	<script type="text/javascript">goTopEx();</script>
 
 	<div class="container">
@@ -97,30 +93,43 @@ var _hmt = _hmt || [];
 		  <div class="col-md-8">
 				<br>
 
-			<h2>  
-			    <span style="font-family: 'Comic Sans MS', cursive, sans-serif;">Zhiling Cui</span>  
-			    <p style="margin-top: 10px;">崔志凌</p>  
+			<h2 style="display: inline-block; margin-bottom: 8px;">
+			    <span style="font-family: 'Comic Sans MS', cursive, sans-serif;">Zhiling Cui</span>
+			    <span style="display: block; margin-top: 10px; font-size: 0.8em;">崔志凌</span>
 			</h2>
 							
 			<p></p>
-			<p><font size="4.5">Ph.D. Student</font></p>
-			<p><font size="4.5">Dalian University of Technology</font></p>
-			<p><font size="4.5">Email: cuizhiling AT mail.dlut.edu.cn </font></p>
+			<p><font size="4">Ph.D. Student</font></p>
+			<p><font size="4">Dalian University of Technology</font></p>
+			<p><font size="4">Email: <a href="mailto:cuizhiling@mail.dlut.edu.cn">cuizhiling AT mail.dlut.edu.cn</a></font></p>
 			<!--
-			<p><font size="4.5">Blog: <a href="https://blog.csdn.net/qq_40682833?spm=1010.2135.3001.5343">CSDN</a> () </font></p>
+			<p><font size="4">Blog: <a href="https://blog.csdn.net/qq_40682833?spm=1010.2135.3001.5343">CSDN</a> () </font></p>
 			-->
-			<p><font size="4.5">Blog: <a href="https://blog.csdn.net/qq_40682833?spm=1010.2135.3001.5343">CSDN</a> (300+ technical articles, 57w+ total views,  1.1w+ shares, 500+ likes, 900+ favorites)</font></p>
+			<p><font size="4">Blog: <a href="https://blog.csdn.net/qq_40682833?spm=1010.2135.3001.5343">CSDN</a> (300+ technical articles, 570K+ total views, 11K+ shares, 500+ likes, 900+ favorites)</font></p>
 
 		  </div>
 	  </div>
 		<div class="row"></div>
+
+        <div class="row" id="institution-logos" style="margin: 18px 0 8px; padding: 12px 0; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5;">
+            <div class="col-md-4 col-sm-4 col-xs-12" style="height: 86px; display: flex; align-items: center; justify-content: center; padding: 8px 18px;">
+                <img src="./czl_homepage/dlut.png" alt="Dalian University of Technology" style="max-width: 100%; max-height: 64px; width: auto; height: auto; object-fit: contain;">
+            </div>
+            <div class="col-md-4 col-sm-4 col-xs-12" style="height: 86px; display: flex; align-items: center; justify-content: center; padding: 8px 18px;">
+                <img src="./czl_homepage/Key%20Laboratory.png" alt="Key Laboratory of Social Computing and Cognitive Intelligence, Ministry of Education" style="max-width: 100%; max-height: 64px; width: auto; height: auto; object-fit: contain;">
+            </div>
+            <div class="col-md-4 col-sm-4 col-xs-12" style="height: 86px; display: flex; align-items: center; justify-content: center; padding: 8px 18px;">
+                <img src="./czl_homepage/ICCD.png" alt="National and Local Joint Engineering Laboratory of Computer Aided Design, ICCD Lab" style="max-width: 100%; max-height: 74px; width: auto; height: auto; object-fit: contain;">
+            </div>
+        </div>
+
 		<div class="row">
 			<div class="col-md-12" align="center">
 				<p>&nbsp;
 				</p>
 				<hr>
 				<p>[<a href="#bio">Biography</a>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-					[<a href="#educations">Educations</a>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+					[<a href="#educations">Education</a>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 					[<a href="#pub">Publications</a>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 					[<a href="#honors-and-awards">Honors &amp; Awards</a>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 					[<a href="#activity">Academic Services</a>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -130,17 +139,13 @@ var _hmt = _hmt || [];
 		</div>
 		<hr>
 	
-		<!--
-		<h3 id="bio">Short Biography</h3> <div class="row"> <div class="col-md-12">
-		<p><font size="normal">
-			<p>I am a Ph.D. student at <a href="https://cs.dlut.edu.cn/zdsys/syjj.htm">the Key Laboratory of Social Computing and Cognitive Intelligence</a> and the National and Local Joint Engineering Laboratory of Computer Aided Design, <a href="https://www.dlut.edu.cn/">Dalian University of Technology</a>, under the supervision of Prof. Xiaopeng Wei and Prof. <a href="http://faculty.dlut.edu.cn/yangxin/zh_CN/index.htm">Xin Yang</a>, co-supervised by <a href="https://dongshuhao.github.io/">Bo Dong</a>. Besides, I work very closely with my brothers-in-lab <a href="https://mhaiyang.github.io/">Haiyang Mei</a> and Wen Dong, and my best friends Hunan Chen(Tongji University) and Haisong Gong(Institute of Automation, CAS). During the undergraduate stage, I conducted research on swarm intelligence algorithms in Jiangxi Key Laboratory of Intelligent Information System, under the supervision of Prof. <a href="https://teacher.ncu.edu.cn/publish/004904/">Chunquan Li</a>.</p></font></p>
-		-->
 
-			<h3 id="bio">Short Biography</h3>  
+
+			<h3 id="bio">Biography</h3>  
 <div class="row">  
     <div class="col-md-12">  
         <p>  
-            I am a Ph.D. student at the <a href="https://cs.dlut.edu.cn/xygk/zdsys/zdsys.htm">Key Laboratory of Social Computing and Cognitive Intelligence, Ministry of Education</a> and the National and Local Joint Engineering Laboratory of Computer Aided Design, <a href="https://www.dlut.edu.cn/">Dalian University of Technology</a>. I am under the supervision of Prof. Xiaopeng Wei and Prof. <a href="http://faculty.dlut.edu.cn/yangxin/zh_CN/index.htm">Xin Yang</a>, with co-supervision from <a href="https://dongshuhao.github.io/">Bo Dong</a>. In addition, I work closely with my lab colleagues <a href="https://mhaiyang.github.io/">Haiyang Mei</a> (National University of Singapore) and <a href="https://scholar.google.com/citations?user=JZd5WoMAAAAJ&hl=zh-CN&oi=ao">Wen Dong</a> (Dalian University of Technology), as well as my best friends Hunan Chen (Tsinghua University) and <a href="https://scholar.google.com/citations?user=8rSTETIAAAAJ&hl=zh-CN&oi=ao">Ao Jin</a> (Harbin Institute of Technology, Shenzhen). During my undergraduate studies, I conducted research on swarm intelligence algorithms in the Jiangxi Key Laboratory of Intelligent Information System, under the guidance of Prof. <a href="https://teacher.ncu.edu.cn/publish/004904/">Chunquan Li</a>.  
+            I am a Ph.D. student at the <a href="https://cs.dlut.edu.cn/xygk/zdsys/zdsys.htm">Key Laboratory of Social Computing and Cognitive Intelligence, Ministry of Education</a> and the National and Local Joint Engineering Laboratory of Computer Aided Design, <a href="https://www.dlut.edu.cn/">Dalian University of Technology</a>. I am supervised by Prof. Xiaopeng Wei and Prof. <a href="http://faculty.dlut.edu.cn/yangxin/zh_CN/index.htm">Xin Yang</a>, and co-supervised by <a href="https://dongshuhao.github.io/">Bo Dong</a>. In addition, I work closely with my lab colleagues <a href="https://mhaiyang.github.io/">Haiyang Mei</a> (National University of Singapore) and <a href="https://scholar.google.com/citations?user=JZd5WoMAAAAJ&hl=zh-CN&oi=ao">Wen Dong</a> (Dalian University of Technology). I also maintain academic connections with Hunan Chen (Tsinghua University) and <a href="https://scholar.google.com/citations?user=8rSTETIAAAAJ&hl=zh-CN&oi=ao">Ao Jin</a> (Harbin Institute of Technology, Shenzhen). During my undergraduate studies, I conducted research on swarm intelligence algorithms at the Jiangxi Key Laboratory of Intelligent Information System under the guidance of Prof. <a href="https://teacher.ncu.edu.cn/publish/004904/">Chunquan Li</a>.  
 
         </p>  
     </div>  
@@ -152,22 +157,22 @@ var _hmt = _hmt || [];
 <div class="row">  
     <div class="col-md-12">  
         <ul>  
-            <li><strong>MLLM:</strong> e.g., Visual Question Answering, Group Relative Policy Optimization, Contrastive Decoding.</li>  
-            <li><strong>Computer Vision:</strong> e.g., Image/Video Understanding, Object Counting, Material Reconstruction.</li>  
-            <li><strong>Evolutionary Computation:</strong> Swarm intelligence optimization algorithms such as Particle Swarm Optimization(PSO).</li>  
+            <li><strong>MLLM:</strong> including Visual Question Answering, Group Relative Policy Optimization, and Contrastive Decoding.</li>  
+            <li><strong>Computer Vision:</strong> e.g., Image and Video Understanding, Object Counting, Material Reconstruction.</li>  
+            <li><strong>Evolutionary Computation:</strong> Swarm intelligence optimization algorithms, including Particle Swarm Optimization (PSO).</li>  
         </ul>  
     </div>  
 </div>  
 <hr>
 
 
-<h3 id="educations">Educations</h3>  
+<h3 id="educations">Education</h3>  
 <div class="row">  
     <div class="col-md-12">  
         <ul>  
-            <li>2021.09-Now, PhD Student (Joint Master-PhD Program), Computer Science and Technology, Dalian University of Technology.</li>  
-            <li>2017.09-2021.06, Bachelor in Internet of Things Engineering, Nanchang University.</li>  
-            <li>2014.04-2017.06, CuiWei Experimental Class, Ningdu Middle School.</li>  
+            <li>2021.09–Present, Ph.D. Student (Joint Master’s–Ph.D. Program), Computer Science and Technology, Dalian University of Technology.</li>  
+            <li>2017.09–2021.06, Bachelor’s Degree in Internet of Things Engineering, Nanchang University.</li>  
+            <li>2014.04–2017.06, CuiWei Experimental Class, Ningdu Middle School.</li>  
         </ul>  
     </div>  
 </div>  
@@ -178,10 +183,10 @@ var _hmt = _hmt || [];
     <div class="col-md-12">  
         <ul>  
             <!--<li>2022.06-2023.06, Organization Committee Member, Computer System Architecture Second Graduate Student Party Branch, Dalian University of Technology.</li>  -->
-            <li>2019.06-2021.06, Counselor assistant, Nanchang University.</li>  
-            <li>2018.06-2019.06, Head, Embedded Development Group, Robot Team, Nanchang University.</li>  
-            <li>2017.09-2019.06, Head, IoT lab, Nanchang University.</li>  
-            <li>2017.09-2021.06, Monitor, Class 171, IoT Engineering, Nanchang University.</li> 
+            <li>2019.06–2021.06, Assistant Counselor, Nanchang University.</li>  
+            <li>2018.06–2019.06, Head of the Embedded Development Group, Robot Team, Nanchang University.</li>  
+            <li>2017.09–2019.06, Head of the IoT Lab, Nanchang University.</li>  
+            <li>2017.09–2021.06, Class Monitor, Class 171, Internet of Things Engineering, Nanchang University.</li> 
         </ul>  
     </div>  
 </div>  
@@ -203,33 +208,42 @@ var _hmt = _hmt || [];
  <ol>
 
    <li>   Youjiang Fang, Haiyang Mei, <u><b>Zhiling Cui</b></u>,  Yang Mo, Ziqi Wei, Letian Yu, Xin Yang*, <u>What Should Temporal Queries Share? Compact Visual Evidence for Training-Free Open-World Video Anomaly Localization</u>,  <i>International Journal of Computer Vision <b>(IJCV) (Under Review)</b></i>, 2026
-	</li>				<p></p>
+	</li>
 
    <li>  <u><b>Zhiling Cui</b></u>, Haiyang Mei, Huaiwen Zhang, Youjiang Fang, Yanjun Gao, Xiaopeng Wei, Xin Yang*, <u>The Moment Things Go Wrong: Online Accident Detection in Robot Manipulation</u>,  <i>Computer Vision and Pattern Recognition <b>(CVPR) (Under Review)</b></i>, 2027
-	</li>				<p></p>
+	</li>
 
 
    <li>  <u><b>Zhiling Cui</b></u>, Haiyang Mei, Yunhan Liang, Peigen Yang, Yutong Jiang, Xiaopeng Wei, Xin Yang*, <u>Swipe Past Now! Unveiling Toxic Content in Short Videos</u>,  <i>IEEE Transactions on Multimedia <b>(TMM) (Under Review)</b></i>, 2026
-	</li>				<p></p>
+	</li>
 
    <li>  <u><b>Zhiling Cui</b></u>, Haiyang Mei*, Yunhan Liang, Yudong Chen, Liang Zhang, Xiaopeng Wei, Xin Yang*, <u>Guess Where I Am? Advancing Video-based Global Geo-Localization with LVLM</u>,  <i>International Journal of Computer Vision <b>(IJCV) </b></i>, 2026
-	</li>				<p></p> 
+	</li> 
 	<!-- 
 	<li>  <u><b>Zhiling Cui</b></u>, Haiyang Mei, Yunhan Liang, Peigen Yang, Yutong Jiang, Xiaopeng Wei, Xin Yang*, <u>xxxxxx in Short Videos.</u>,  <i>International Conference on Machine Learning <b>(ICML) (Under Review)</b></i>, 2026
-	</li>				<p></p>
+	</li>
 
    <li>  <u><b>Zhiling Cui</b></u>, Haiyang Mei, Yunhan Liang, Yudong Chen, Liang Zhang, Xiaopeng Wei, Xin Yang*, <u>xxxxxx Global Geo-Localization with LVLM</u>,  <i>IEEE Transactions on Pattern Analysis and Machine Intelligence <b>(T-PAMI) (Under Review)</b></i>, 2025
-	</li>				<p></p>  -->
+	</li>  -->
    	
 
-   <li>  <u><b>Zhiling Cui</b></u>, Haiyang Mei, Wen Dong, Ziqi Wei, Zheng Lv, Dongsheng Zhou, Xin Yang*, <u>Steel Sheet Counting from an Image with a Two-Stream Network</u>,  <i>In IEEE Transactions on Instrumentation & Measurement <b>(TIM)</b></i>, 2025
-	</li>				<p></p>
+   <li>  <u><b>Zhiling Cui</b></u>, Haiyang Mei, Wen Dong, Ziqi Wei, Zheng Lv, Dongsheng Zhou, Xin Yang*, <u>Steel Sheet Counting from an Image with a Two-Stream Network</u>,  <i>IEEE Transactions on Instrumentation and Measurement <b>(TIM)</b></i>, 2025
+	</li>
 
-   <li>  <u><b>Zhiling Cui</b></u>, Haiyang Mei, Wen Dong, Yuxin Wang, Dongsheng Zhou, Xiaopeng Wei, Xin Yang*, <u>Synergizing Internal and External Correlations for Improved Single-Image SVBRDF Recovery</u>,  <i>Frontiers of Computer Science<b> (FCS) (Under Review)</b></i>, 2026
-	</li>				<p></p>
+   <li>  <u><b>Zhiling Cui</b></u>, Haiyang Mei, Wen Dong, Yuxin Wang, Dongsheng Zhou, Xiaopeng Wei, Xin Yang*, <u>Synergizing Internal and External Correlations for Improved Single-Image SVBRDF Recovery</u>,  <i>Frontiers of Computer Science <b>(FCS) (Under Review)</b></i>, 2026
+	</li>
 
 					    	
- </ol>         			
+     <li>
+        杨鑫, <u><b>崔志凌</b></u>, 王宇新, 刘越, 魏小鹏.
+        <u>通识教育课程中的思政教育探索与实践——以C语言程序设计课程为例</u>.
+        <i>计算机教育</i>, 2023, No. 340(04): 163–167, 172.
+        <a href="https://kns.cnki.net/kcms2/article/abstract?v=MOUK8YU0o6aoFnZUBz-RLi4V6cNY_CTlMngkdDV4ynxKAo8M62rhIbhtAnxCFGGrVLgUZhlVsME5mQOsemQN83QjRPos0l7EX6-MOHI3K6Vm2Fcy93EKIXRB5rbj4DVaRekaRqdiJAtMihG7mI6ZX96meiyjlluzicrfJXDxr1wY_SSYeBx_6Q==" target="_blank" rel="noopener noreferrer">[CNKI]</a>
+        <span>DOI: <a href="https://doi.org/10.16512/j.cnki.jsjjy.2023.04.002" target="_blank" rel="noopener noreferrer">10.16512/j.cnki.jsjjy.2023.04.002</a></span>
+    </li>
+</ol>         			
+
+
 
 
 
@@ -257,10 +271,10 @@ var _hmt = _hmt || [];
     <div class="col-md-12">  
         <ul>  
             <li>2021.07, Outstanding Communist Party Member (25 faculty and students honored across the school)</li>  
-            <li>2021.06, Nanchang University "Top Ten Student Party Members" (10 students honored across the school)</li>  
+            <li>2021.06, Nanchang University “Top Ten Student Party Members” (10 students honored across the school)</li>  
             <li>2021.06, Nanchang University Outstanding Graduate</li>  
             <li>2020.12, National Scholarship (Ranked 1st in the science and engineering category school-wide)</li>  
-            <li>2020.12, "Taihao Star · Outstanding College Student" Scholarship (10 students honored across the school)</li>  
+            <li>2020.12, “Taihao Star · Outstanding College Student” Scholarship (10 students honored across the school)</li>  
             <li>2020.11, Nanchang University Model Student (sole recipient in the major)</li>  
             <li>2020.11, Nanchang University Top Scholarship (sole recipient in the major)</li> 
             <li>2020.07, Nanchang University Outstanding Student Party Member (sole recipient in the major)</li>  
@@ -284,7 +298,7 @@ var _hmt = _hmt || [];
 <div class="row">  
     <div class="col-md-12">  
         <ul>  
-            <li>IEEE Transactions on Circuits and Systems for Video Technology（TCSVT）</li>  
+            <li>IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)</li>  
             <li>International Conference on Multimedia and Expo (ICME)</li>  
             <li>IEEE Internet of Things Magazine</li>  
             <li>IEEE Access</li>  
@@ -308,7 +322,7 @@ var _hmt = _hmt || [];
 					  <ul>
 					  		<li>China Communications </li>  
 					  		<li>IEEE Transactions on Information Forensics and Security (TIFS) </li>  
-					  	    <li>IEEE Transactions on Circuits and Systems for Video Technology（TCSVT）</li>  
+					  	    <li>IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)</li>  
 					  	    <li>IEEE Transactions on Industrial Informatics (TII) </li> 
             				<li>International Conference on Multimedia and Expo (ICME)</li>  
             				<li>IEEE Internet of Things Magazine</li>  
@@ -323,7 +337,7 @@ var _hmt = _hmt || [];
 		<hr>
 
 
-		<center>[last update:2026.12] </center>
+		<center>Last updated: December 2026 </center>
 
 
 
